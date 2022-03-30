@@ -22,8 +22,8 @@ Options:
   -h, --help             display help for command
 
 Commands:
-  fetch [options] <url>  fetch api docs from swagger ui, eg: swagger-java-to-dart fetch http://localhost:8083/v1/v2/api-docs
-  gen [options]          gen dart code from api docs, eg: gen -c ./config.js -o ./lib/controllers
+  fetch [options] <url>  fetch api docs from swagger ui, eg: swagger2-doc-parser fetch http://localhost:8083/v1/v2/api-docs
+  gen [options]          gen dart code from api docs, eg: swagger2-doc-parser gen -c ./config.js -o ./lib/controllers
   help [command]         display help for command
 ```
 
