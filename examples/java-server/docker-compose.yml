@@ -1,0 +1,30 @@
+version: '3'
+services:
+  redis2:
+    image: redis:alpine
+    container_name: redis2
+    restart: always
+    privileged: true
+    volumes:
+      - ../data/redis:/data
+    environment:
+      - REDIS_PASSWORD=123456
+    networks:
+      - sc-net
+    ports:
+      - 6481:6379
+
+  demo-server:
+    image: cike/demo-server:latest
+    container_name: demo-server
+    restart: always
+    networks:
+     - sc-net
+    ports:
+     - 8084:8084
+    environment:
+      TZ: Asia/Shanghai
+
+networks:
+  sc-net:
+    external: false

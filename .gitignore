@@ -1,3 +1,6 @@
 output/
 api-doc.json
 node_modules/
+target/
+.vscode/
+*.rdb

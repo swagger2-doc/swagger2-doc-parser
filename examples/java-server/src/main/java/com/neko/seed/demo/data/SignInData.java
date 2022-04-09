@@ -1,0 +1,15 @@
+package com.neko.seed.demo.data;
+
+import lombok.Data;
+import lombok.experimental.Accessors;
+
+import javax.validation.constraints.NotBlank;
+
+@Data
+@Accessors(chain = true)
+public class SignInData {
+    @NotBlank
+    private String username;
+    @NotBlank
+    private String password;
+}
