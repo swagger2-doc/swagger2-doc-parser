@@ -7,76 +7,6 @@ abstract class Definition {
 }
 `;
 
-var RESULT_INTEFACE_DEFINE = `
-import 'Definition.dart';
-
-class ResultBase<T> {
-  int? code;
-  String? msg;
-  T? data;
-
-  Map<String, dynamic> toJson() {
-    return {
-      "data": data,
-      "code": code,
-      "msg": msg
-    };
-  }
-
-  fromJson(Map<String, dynamic> json) {
-    data = json["data"];
-    code = json["code"];
-    msg = json["msg"];
-  }
-}
-
-abstract class Result<T extends Definition> {
-  int? code;
-  String? msg;
-  T? data;
-  @override
-  Map<String, dynamic> toJson() {
-    return {
-      "data": data?.toJson(),
-      "code": code,
-      "msg": msg
-    };
-  }
-
-  T fromDataJson(Map<String, dynamic> json);
-
-  @override
-  fromJson(Map<String, dynamic> json) {
-    data = json["data"] is! Map ? json["data"] : fromDataJson(json["data"]);
-    code = json["code"];
-    msg = json["msg"];
-  }
-}
-
-abstract class ResultList<T extends Definition> {
-  int? code;
-  String? msg;
-  List<T>? data;
-
-  Map<String, dynamic> toJson() {
-    return {
-      "data": data?.map((e) => e.toJson()).toList(),
-      "code": code,
-      "msg": msg
-    };
-  }
-
-  T fromDataJson(Map<String, dynamic> json);
-
-  fromJson(Map<String, dynamic> json) {
-    data = (json["data"] as List).map<T>((e) => fromDataJson(e)).toList();
-    code = json["code"];
-    msg = json["msg"];
-  }
-}
-`
-
-
 function definitionClassTmpl(CLASS_NAME, CLASS_REFS, PROPERTIES) {
   return `
 import 'Definition.dart';
@@ -101,7 +31,7 @@ ${
     return Object.keys(definition.properties).map((propertyName)=> {
       var property = definition.properties[propertyName];
       if(property.$ref) {
-        var className = definition.findRef(property.$ref).refClassName;
+        var className = definition.findRef(property.$ref).className;
         return `\t${className}? ${propertyName};\n`;
       }
       var desc = property.description ? `\t/// ${property.description}\n` : "";
@@ -156,7 +86,7 @@ ${
     return Object.keys(definition.properties).map((propertyName)=> {
       var property = definition.properties[propertyName];
       if(property.$ref) {
-        var className = definition.findRef(property.$ref).refClassName;
+        var className = definition.findRef(property.$ref).className;
         return `\t\t${propertyName} = json["${propertyName}"] == null ? null : (${className}()..fromJson(json["${propertyName}"]));\n`;
       } if(property.type === "array") {
         if(property.items.$ref) {
@@ -278,44 +208,15 @@ function methodTmpl(api){
   return "";
 }
 
-
-function resultClassTmpl(className, extendsClassName, refClassName) {
-  var originRefClassName;
-  if(extendsClassName.includes('Result<List')) {
-    extendsClassName = extendsClassName.replace('Result<List', 'ResultList<')
-    var matches = /^ResultList\<(.+)\>$/g.exec(extendsClassName);
-    originRefClassName = matches[1];
-  } else if(extendsClassName.includes('Result')) {
-    var matches = /^Result\<(.+)\>$/g.exec(extendsClassName);
-    originRefClassName = matches[1];
-  } else {
-    return null
-  }
-  
-  return `
-import 'Result.dart';
-import '${refClassName}.dart';
-
-class ${className} extends ${extendsClassName.replace(originRefClassName, refClassName)} {
-  @override
-  ${refClassName} fromDataJson(Map<String, dynamic> json) {
-    return ${refClassName}()..fromJson(json);
-  }
-}
-`
-}
-
-
 module.exports = {
   DEFINITION_INTERFACE_DEFINE: DEFINITION_INTERFACE_DEFINE,
-  RESULT_INTEFACE_DEFINE: RESULT_INTEFACE_DEFINE,
   definitionClassTmpl: definitionClassTmpl,
   definitionPropertiesTmpl: definitionPropertiesTmpl,
   definitionClassRefsTmpl: definitionClassRefsTmpl,
   classTmpl: classTmpl,
   shouldGenDefinition: true,
-  resultClassTmpl: resultClassTmpl,
   methodTmpl: methodTmpl,
-  shouldGenDefinition: true
-
+  nameToCaml: str => {
+    return str
+  }
 }

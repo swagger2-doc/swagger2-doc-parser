@@ -3,7 +3,7 @@ var DEFINITION_FILE_EXT = 'js'
 
 function classTmpl(className, methods, refs) {
   return `/* eslint-disable */
-import request from '@yhcsys/antdv-pro-core/es/utils/request'
+import request from '@/utils/request'
 ${refs}
 export class ${className} {
   ${methods}
@@ -80,9 +80,6 @@ module.exports = {
   classTmpl: classTmpl,
   methodTmpl: methodTmpl,
   nameToCaml: str => {
-    // if (Object.keys(tagsMap).includes(str)) {
-    //   str = tagsMap[str]
-    // }
     return str
   }
 }

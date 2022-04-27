@@ -25,4 +25,4 @@ server:
   tomcat:
     uri-encoding: UTF-8
 mybatis-plus:
-  type-enums-package: com.neko.seed.demo.data.enums
+  type-enums-package: com.neko.seed.demo.enums

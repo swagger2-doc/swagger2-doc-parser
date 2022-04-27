@@ -4,3 +4,4 @@ node_modules/
 target/
 .vscode/
 *.rdb
+.idea/

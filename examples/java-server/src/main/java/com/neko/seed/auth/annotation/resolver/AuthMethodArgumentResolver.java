@@ -7,9 +7,11 @@ import com.neko.seed.auth.exception.DisableException;
 import com.neko.seed.auth.exception.TokenException;
 import com.neko.seed.auth.exception.UnauthorizedException;
 import com.neko.seed.auth.service.TokenService;
-import com.neko.seed.demo.data.enums.UserStatus;
-import com.neko.seed.demo.entity.User;
-import com.neko.seed.demo.service.UserService;
+
+import com.neko.seed.api.data.enums.UserStatus;
+import com.neko.seed.api.entity.User;
+import com.neko.seed.api.service.UserService;
+
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.MethodParameter;
@@ -52,9 +54,6 @@ public class AuthMethodArgumentResolver implements HandlerMethodArgumentResolver
                 String id = String.valueOf(tokenService.parse(TokenSubject.ACCESS, token).getBody().get("id"));
 
                 User user = userService.getById(id);
-                if (user != null && user.getStatus() == UserStatus.DISABLE) {
-                    throw new DisableException();
-                }
                 if(user == null) {
                     throw new AuthException();
                 }

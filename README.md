@@ -27,15 +27,6 @@ Commands:
   help [command]         display help for command
 ```
 
-#### JAVA后端选用脚手架【推荐】
-
-需要后端脚手架工具 `springboot-restful-starter`
-
-如果Result需要返回具体结果类，则需要修改Result为范式。
-
-注：参考[Result.java](./java/Result.java "Result.java")。
-
-极为推荐使用 `Result<Order> `之类的用法来返回结果。
 
 #### 示例项目【参考借鉴】
 

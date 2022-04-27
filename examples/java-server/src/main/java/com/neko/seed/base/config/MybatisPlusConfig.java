@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 @EnableTransactionManagement
 @Configuration
-@MapperScan({"com.neko.seed.demo.mapper"})
+@MapperScan({"com.neko.seed.api.mapper"})
 public class MybatisPlusConfig {
 
     @Bean

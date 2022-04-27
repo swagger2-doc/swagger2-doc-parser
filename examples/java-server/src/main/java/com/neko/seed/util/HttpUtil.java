@@ -1,6 +1,5 @@
 package com.neko.seed.util;
 
-import com.neko.seed.demo.config.Constant;
 import lombok.extern.slf4j.Slf4j;
 import okhttp3.*;
 import org.apache.commons.lang3.StringUtils;
