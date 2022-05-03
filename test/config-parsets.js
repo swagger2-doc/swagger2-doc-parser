@@ -2,17 +2,14 @@ var DEFINITION_FILE_EXT = 'ts'
 
 var DEFINITION_INTERFACE_DEFINE = `
 export abstract class Definition {
-  page?: number;
-  limit?: number;
-
-  initWithObject(fields: any) {
+  initWithObject?(fields: any) {
     Object.keys(fields).forEach(key=> {
         let value = fields[key];
         this[key] = value;
       });
   }
 
-  toObject() {
+  toObject?() {
     var obj = {};
     Object.keys(this).forEach(key=> {
       let value = this[key];
@@ -23,7 +20,7 @@ export abstract class Definition {
 }
 `
 
-function definitionClassTmpl(CLASS_NAME, CLASS_REFS, PROPERTIES) {
+function definitionClassTmpl (CLASS_NAME, CLASS_REFS, PROPERTIES) {
   return `
 import { Definition } from './Definition';
 ${CLASS_REFS}
@@ -33,7 +30,7 @@ export class ${CLASS_NAME} extends Definition {
   `
 }
 
-function definitionClassRefsTmpl(REFS) {
+function definitionClassRefsTmpl (REFS) {
   return REFS.map((ref) => {
     if (!ref) return ''
     var list = ref.split('/')
@@ -42,45 +39,45 @@ function definitionClassRefsTmpl(REFS) {
   }).join('')
 }
 
-function definitionPropertiesTmpl(definition) {
+function definitionPropertiesTmpl (definition) {
   return `
 ${(() => {
-  return Object.keys(definition.properties || {})
-    .map((propertyName) => {
-      var property = definition.properties[propertyName]
-      var desc = property.description ? `\t/// ${property.description}\n` : ''
-      if (property.$ref) {
-        var className = definition.findRef(property.$ref).className
-        return `${desc}\t${propertyName}?: ${className};\n`
-      }
-      if (property.enum) {
-        desc += `\t/// 枚举值: ${property.enum.toString()}\n`
-      }
-      switch (property.type) {
-        case 'string':
-          return `${desc}\t${propertyName}?: string;\n`
-        case 'integer':
-          return `${desc}\t${propertyName}?: number;\n`
-        case 'float':
-        case 'number':
-          return `${desc}\t${propertyName}?: number;\n`
-        case 'array':
-          var className = property.items.$ref
-            ? definition.findRef(property.items.$ref).className
-            : 'any'
-          return `${desc}\t${propertyName}?: ${className}[];\n`
-        default:
-          return `${desc}\t${propertyName}?: any;\n`
-      }
-    })
-    .join('')
-})()}
+      return Object.keys(definition.properties || {})
+        .map((propertyName) => {
+          var property = definition.properties[propertyName]
+          var desc = property.description ? `\t/// ${property.description}\n` : ''
+          if (property.$ref) {
+            var className = definition.findRef(property.$ref).className
+            return `${desc}\t${propertyName}?: ${className};\n`
+          }
+          if (property.enum) {
+            desc += `\t/// 枚举值: ${property.enum.toString()}\n`
+          }
+          switch (property.type) {
+            case 'string':
+              return `${desc}\t${propertyName}?: string;\n`
+            case 'integer':
+              return `${desc}\t${propertyName}?: number;\n`
+            case 'float':
+            case 'number':
+              return `${desc}\t${propertyName}?: number;\n`
+            case 'array':
+              var className = property.items.$ref
+                ? definition.findRef(property.items.$ref).className
+                : 'any'
+              return `${desc}\t${propertyName}?: ${className}[];\n`
+            default:
+              return `${desc}\t${propertyName}?: any;\n`
+          }
+        })
+        .join('')
+    })()}
   `
 }
 
-function classTmpl(ClassName, ClassMethods, REFS) {
+function classTmpl (ClassName, ClassMethods, REFS) {
   return `/* eslint-disable @typescript-eslint/no-unused-vars */
-import request from '@/utils/request';
+import axios from '@/utils/http/axios'
 ${REFS}
 
 export class ${ClassName} {
@@ -88,22 +85,24 @@ ${ClassMethods}
 }`
 }
 
-function methodTmpl(api) {
+function methodTmpl (api) {
   var OperationId = api.operationId.replace(/\_\d+$/, '')
   var Summary = api.summary
   var Path = api.path
+  var BaseUrl = api.basePath
   var Method = api.method
   var UpperMethod = Method.toUpperCase()
+  var Host = api.host
 
   var paramsRegex = /(\{\w+\})/gm
   var params = Path.match(paramsRegex) || []
-  var _url = '/v1' + Path
-  var pathUrl = '/v1' + Path
+  var _url = BaseUrl + Path
+  var pathUrl = BaseUrl + Path
   var paramsArgs = []
   for (var i = 0; i < params.length; i++) {
     var param = params[i].replace(/[\{\}]/g, '')
     _url = _url.replace(params[i], '${' + param + '}')
-    paramsArgs.push(`${param}: string, `)
+    paramsArgs.push(`${param}?: string, `)
   }
 
   var queryArgs = []
@@ -115,16 +114,16 @@ function methodTmpl(api) {
       queryStrArray.push(`${paramName}=\$\{${paramName} ?? "" \}`)
       switch (param.format) {
         case 'string':
-          queryArgs.push(`${paramName}: string, `)
+          queryArgs.push(`${paramName}?: string, `)
           break
         case 'integer':
-          queryArgs.push(`${paramName}: number, `)
+          queryArgs.push(`${paramName}?: number, `)
           break
         case 'float':
-          queryArgs.push(`${paramName}: number, `)
+          queryArgs.push(`${paramName}?: number, `)
           break
         default:
-          queryArgs.push(`${paramName}: any, `)
+          queryArgs.push(`${paramName}?: any, `)
           break
       }
     }
@@ -139,13 +138,11 @@ function methodTmpl(api) {
     return `
     static ${OperationId}Path: string = "${pathUrl}";
     /// ${Summary}
-    async ${OperationId}(${paramsArgs.join('')}${queryArgs.join('')}${
-      ParseBodyParam ?? ''
-    } headers?: any):  Promise<${ResponseParam}> {
-      return request(\`${_url}\`, {
-        method: "${UpperMethod}",
-        data: ${!ParseBodyParam ? 'null' : 'JSON.stringify(data)'} ,
-        headers,
+    static async ${OperationId}(${paramsArgs.join('')}${queryArgs.join('')}${ParseBodyParam ?? ''
+      } headers?: any):  Promise<${ResponseParam}> {
+      return axios.${Method}(${Host} + \`${_url}\`, ${!ParseBodyParam ? '{}' : 'data'},
+      {
+        headers
       });
     }
     `
@@ -156,12 +153,12 @@ function methodTmpl(api) {
     return `
     static ${OperationId}Path: string = "${pathUrl}";
 
-    async ${OperationId}(${paramsArgs.join('')}${queryArgs.join(
+    static async ${OperationId}(${paramsArgs.join('')}${queryArgs.join(
       ''
     )} headers?: any): Promise<${ResponseParam}> {
-      return request(\`${_url}\`, {
+      return axios.${Method}(${Host} + \`${_url}\`, {
         method: "${UpperMethod}",
-        headers,
+        headers
       });
     }
     `
@@ -170,13 +167,7 @@ function methodTmpl(api) {
   return ''
 }
 
-function nameToCaml(str) {
-  if (str.includes('接口返回对象')) {
-    str = str.replace('接口返回对象', 'Result')
-  }
-  if (str.includes('对象')) {
-    str = str.replace('对象', 'VO')
-  }
+function nameToCaml (str) {
   return str
 }
 
