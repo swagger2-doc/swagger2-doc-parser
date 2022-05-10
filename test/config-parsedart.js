@@ -208,6 +208,20 @@ function methodTmpl(api){
   return "";
 }
 
+const nameMaps = {
+  '接口返回对象': 'Result',
+  '对象': 'VO',
+}
+
+function nameToCaml (str) {
+  Object.keys(nameMaps).map((key) => {
+    if (str.includes(key)) {
+      str = str.replace(key, nameMaps[key])
+    }
+  })
+  return str
+}
+
 module.exports = {
   DEFINITION_INTERFACE_DEFINE: DEFINITION_INTERFACE_DEFINE,
   definitionClassTmpl: definitionClassTmpl,
@@ -216,7 +230,5 @@ module.exports = {
   classTmpl: classTmpl,
   shouldGenDefinition: true,
   methodTmpl: methodTmpl,
-  nameToCaml: str => {
-    return str
-  }
+  nameToCaml
 }

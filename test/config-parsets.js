@@ -47,7 +47,7 @@ ${(() => {
           var property = definition.properties[propertyName]
           var desc = property.description ? `\t/// ${property.description}\n` : ''
           if (property.$ref) {
-            var className = definition.findRef(property.$ref).className
+            var className = definition.findRef(property.$ref).refClassName
             return `${desc}\t${propertyName}?: ${className};\n`
           }
           if (property.enum) {
@@ -63,7 +63,7 @@ ${(() => {
               return `${desc}\t${propertyName}?: number;\n`
             case 'array':
               var className = property.items.$ref
-                ? definition.findRef(property.items.$ref).className
+                ? definition.findRef(property.items.$ref).refClassName
                 : 'any'
               return `${desc}\t${propertyName}?: ${className}[];\n`
             default:
@@ -167,7 +167,17 @@ function methodTmpl (api) {
   return ''
 }
 
+const nameMaps = {
+  '接口返回对象': 'Result',
+  '对象': 'VO',
+}
+
 function nameToCaml (str) {
+  Object.keys(nameMaps).map((key) => {
+    if (str.includes(key)) {
+      str = str.replace(key, nameMaps[key])
+    }
+  })
   return str
 }
 
