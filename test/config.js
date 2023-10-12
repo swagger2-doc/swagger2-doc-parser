@@ -7,76 +7,6 @@ abstract class Definition {
 }
 `;
 
-var RESULT_INTEFACE_DEFINE = `
-import 'Definition.dart';
-
-class ResultBase<T> {
-  int? code;
-  String? message;
-  T? data;
-
-  Map<String, dynamic> toJson() {
-    return {
-      "data": data,
-      "code": code,
-      "message": message
-    };
-  }
-
-  fromJson(Map<String, dynamic> json) {
-    data = json["data"];
-    code = json["code"];
-    message = json["message"];
-  }
-}
-
-abstract class Result<T extends Definition> {
-  int? code;
-  String? message;
-  T? data;
-  @override
-  Map<String, dynamic> toJson() {
-    return {
-      "data": data?.toJson(),
-      "code": code,
-      "message": message
-    };
-  }
-
-  T fromDataJson(Map<String, dynamic> json);
-
-  @override
-  fromJson(Map<String, dynamic> json) {
-    data = json["data"] is! Map ? json["data"] : fromDataJson(json["data"]);
-    code = json["code"];
-    message = json["message"];
-  }
-}
-
-abstract class ResultList<T extends Definition> {
-  int? code;
-  String? message;
-  List<T>? data;
-
-  Map<String, dynamic> toJson() {
-    return {
-      "data": data?.map((e) => e.toJson()).toList(),
-      "code": code,
-      "message": message
-    };
-  }
-
-  T fromDataJson(Map<String, dynamic> json);
-
-  fromJson(Map<String, dynamic> json) {
-    data = (json["data"] as List).map<T>((e) => fromDataJson(e)).toList();
-    code = json["code"];
-    message = json["message"];
-  }
-}
-`
-
-
 function definitionClassTmpl(CLASS_NAME, CLASS_REFS, PROPERTIES) {
   return `
 import 'Definition.dart';
@@ -311,7 +241,6 @@ class ${className} extends ${extendsClassName.replace(originRefClassName, refCla
 
 module.exports = {
   DEFINITION_INTERFACE_DEFINE: DEFINITION_INTERFACE_DEFINE,
-  RESULT_INTEFACE_DEFINE: RESULT_INTEFACE_DEFINE,
   definitionClassTmpl: definitionClassTmpl,
   definitionPropertiesTmpl: definitionPropertiesTmpl,
   definitionClassRefsTmpl: definitionClassRefsTmpl,
