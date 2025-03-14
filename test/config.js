@@ -212,33 +212,6 @@ function methodTmpl(api){
 }
 
 
-function resultClassTmpl(className, extendsClassName, refClassName) {
-  var originRefClassName;
-  if(extendsClassName.includes('Result<List')) {
-    extendsClassName = extendsClassName.replace('Result<List', 'ResultList<')
-    var matches = /^ResultList\<(.+)\>$/g.exec(extendsClassName);
-    originRefClassName = matches[1];
-  } else if(extendsClassName.includes('Result')) {
-    var matches = /^Result\<(.+)\>$/g.exec(extendsClassName);
-    originRefClassName = matches[1];
-  } else {
-    return null
-  }
-  
-  return `
-import 'Result.dart';
-import '${refClassName}.dart';
-
-class ${className} extends ${extendsClassName.replace(originRefClassName, refClassName)} {
-  @override
-  ${refClassName} fromDataJson(Map<String, dynamic> json) {
-    return ${refClassName}()..fromJson(json);
-  }
-}
-`
-}
-
-
 module.exports = {
   DEFINITION_INTERFACE_DEFINE: DEFINITION_INTERFACE_DEFINE,
   definitionClassTmpl: definitionClassTmpl,
@@ -246,7 +219,6 @@ module.exports = {
   definitionClassRefsTmpl: definitionClassRefsTmpl,
   classTmpl: classTmpl,
   shouldGenDefinition: true,
-  resultClassTmpl: resultClassTmpl,
   methodTmpl: methodTmpl,
   shouldGenDefinition: true
 }
