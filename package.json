@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "解析swagger2文档的JSON文件，转换为特定语言(ts、js和dart)接口代码。",
   "main": "lib/index.js",
+  "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -18,9 +19,7 @@
   "author": "Holly Liu",
   "license": "MIT",
   "dependencies": {
-    "commander": "^7.1.0"
-  },
-  "devDependencies": {
+    "commander": "^13.1.0",
     "iconv-lite": "^0.6.3"
   }
 }
