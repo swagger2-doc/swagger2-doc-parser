@@ -8,6 +8,31 @@ abstract class Definition {
 `;
 
 function definitionClassTmpl(CLASS_NAME, CLASS_REFS, PROPERTIES) {
+  if(PROPERTIES.enum) {
+    var values = PROPERTIES.enum.map((value, index) => {
+      var name = PROPERTIES['x-enum-varnames'][index]
+      return `\t\t${value}: "${name}"`
+    }).join('\n,')
+    var properties = PROPERTIES.enum.map((value, index) => {
+      var name = PROPERTIES['x-enum-varnames'][index]
+      return `\tstatic ${CLASS_NAME} ${name} = ${CLASS_NAME}("${name}", ${value});`
+    }).join('\n')
+
+    return `
+import 'Definition.dart';
+class ${CLASS_NAME} extends BaseEnum {
+
+  ${CLASS_NAME}([super.name, super.value]);
+
+  @override
+  var values = {
+${values}
+  };
+
+${properties}
+}`
+  }
+
   return `
 import 'Definition.dart';
 ${CLASS_REFS}
@@ -25,6 +50,7 @@ function definitionClassRefsTmpl(REFS) {
 }
 
 function definitionPropertiesTmpl(definition) {
+  if (definition.enum) return definition;
   return `
 ${
   (()=> {
