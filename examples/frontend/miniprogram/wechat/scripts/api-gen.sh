@@ -1,0 +1,11 @@
+#!/bin/bash
+BACKEND_URL="${1:-http://localhost:8080}"
+DOC_FILE="./scripts/api-doc.json"
+CONFIG_FILE="./scripts/config.js"
+OUTPUT_DIR="./controllers"
+echo "===== swagger2-doc-parser - 微信小程序 ====="
+echo "[1/2] Fetching from $BACKEND_URL..."
+swagger2-doc-parser fetch "$BACKEND_URL/api-json" -d "$DOC_FILE"
+echo "[2/2] Generating to $OUTPUT_DIR..."
+swagger2-doc-parser gen -c "$CONFIG_FILE" -o "$OUTPUT_DIR" -d "$DOC_FILE"
+echo "DONE"

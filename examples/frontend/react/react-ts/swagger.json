@@ -1,0 +1,84 @@
+{
+  "openapi": "3.0.1",
+  "info": { "title": "Swagger2-Doc Management API", "version": "1.0.0" },
+  "servers": [{ "url": "http://localhost:8080" }],
+  "tags": [
+    { "name": "用户管理", "description": "系统用户管理" },
+    { "name": "角色管理", "description": "系统角色管理" },
+    { "name": "部门管理", "description": "组织架构管理" },
+    { "name": "菜单管理", "description": "系统菜单权限" },
+    { "name": "岗位管理", "description": "系统岗位管理" }
+  ],
+  "paths": {
+    "/api/user/page": {
+      "get": { "tags": ["用户管理"], "summary": "用户分页查询", "parameters": [{"name":"page","in":"query","schema":{"type":"integer"}},{"name":"size","in":"query","schema":{"type":"integer"}}], "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RListSysUser" } } } } } }
+    },
+    "/api/user/{id}": {
+      "get": { "tags": ["用户管理"], "summary": "根据ID查询用户", "parameters": [{"name":"id","in":"path","required":true,"schema":{"type":"integer"}}], "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RSysUser" } } } } } },
+      "delete": { "tags": ["用户管理"], "summary": "删除用户", "parameters": [{"name":"id","in":"path","required":true,"schema":{"type":"integer"}}], "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/R" } } } } } }
+    },
+    "/api/user": {
+      "post": { "tags": ["用户管理"], "summary": "新增用户", "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SysUser" } } } }, "responses": { "200": { "description": "OK" } } },
+      "put": { "tags": ["用户管理"], "summary": "更新用户", "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SysUser" } } } }, "responses": { "200": { "description": "OK" } } }
+    },
+    "/api/role/page": {
+      "get": { "tags": ["角色管理"], "summary": "角色分页查询", "parameters": [{"name":"page","in":"query","schema":{"type":"integer"}},{"name":"size","in":"query","schema":{"type":"integer"}}], "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RListSysRole" } } } } } }
+    },
+    "/api/role/{id}": {
+      "get": { "tags": ["角色管理"], "summary": "根据ID查询角色", "parameters": [{"name":"id","in":"path","required":true,"schema":{"type":"integer"}}], "responses": { "200": { "description": "OK" } } },
+      "delete": { "tags": ["角色管理"], "summary": "删除角色", "parameters": [{"name":"id","in":"path","required":true,"schema":{"type":"integer"}}], "responses": { "200": { "description": "OK" } } }
+    },
+    "/api/role": {
+      "post": { "tags": ["角色管理"], "summary": "新增角色", "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SysRole" } } } }, "responses": { "200": { "description": "OK" } } },
+      "put": { "tags": ["角色管理"], "summary": "更新角色", "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SysRole" } } } }, "responses": { "200": { "description": "OK" } } }
+    },
+    "/api/role/list": { "get": { "tags": ["角色管理"], "summary": "角色列表", "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RListSysRole" } } } } } } },
+    "/api/dept/tree": { "get": { "tags": ["部门管理"], "summary": "部门树形结构", "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RListSysDept" } } } } } } },
+    "/api/dept/{id}": {
+      "get": { "tags": ["部门管理"], "summary": "根据ID查询部门", "parameters": [{"name":"id","in":"path","required":true,"schema":{"type":"integer"}}], "responses": { "200": { "description": "OK" } } },
+      "delete": { "tags": ["部门管理"], "summary": "删除部门", "parameters": [{"name":"id","in":"path","required":true,"schema":{"type":"integer"}}], "responses": { "200": { "description": "OK" } } }
+    },
+    "/api/dept": { "post": { "tags": ["部门管理"], "summary": "新增部门", "requestBody": { "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SysDept" } } } }, "responses": { "200": { "description": "OK" } } } },
+    "/api/menu/tree": { "get": { "tags": ["菜单管理"], "summary": "菜单树形结构", "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RListSysMenu" } } } } } } },
+    "/api/menu/{id}": { "get": { "tags": ["菜单管理"], "summary": "根据ID查询菜单", "parameters": [{"name":"id","in":"path","required":true,"schema":{"type":"integer"}}], "responses": { "200": { "description": "OK" } } } },
+    "/api/post/page": { "get": { "tags": ["岗位管理"], "summary": "岗位分页查询", "parameters": [{"name":"page","in":"query","schema":{"type":"integer"}},{"name":"size","in":"query","schema":{"type":"integer"}}], "responses": { "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RListSysPost" } } } } } } },
+    "/api/post/list": { "get": { "tags": ["岗位管理"], "summary": "岗位列表", "responses": { "200": { "description": "OK" } } } }
+  },
+  "components": {
+    "schemas": {
+      "R": { "type": "object", "properties": { "code": {"type":"integer"}, "msg": {"type":"string"}, "data": {"type":"object"} } },
+      "SysUser": { "type": "object", "properties": {
+        "userId": {"type":"integer","description":"用户ID"}, "username": {"type":"string","description":"用户名"},
+        "nickname": {"type":"string","description":"昵称"}, "mobile": {"type":"string","description":"手机号"},
+        "email": {"type":"string","description":"邮箱"}, "status": {"type":"integer","description":"状态 0-禁用 1-启用"},
+        "deptId": {"type":"integer","description":"部门ID"}, "createTime": {"type":"string","description":"创建时间"}
+      } },
+      "RSysUser": { "type":"object","properties":{"code":{"type":"integer"},"msg":{"type":"string"},"data":{"$ref":"#/components/schemas/SysUser"}}},
+      "RListSysUser": { "type":"object","properties":{"code":{"type":"integer"},"msg":{"type":"string"},"data":{"type":"array","items":{"$ref":"#/components/schemas/SysUser"}}}},
+      "SysRole": { "type": "object", "properties": {
+        "roleId": {"type":"integer"}, "roleName": {"type":"string","description":"角色名称"},
+        "roleCode": {"type":"string","description":"角色标识"}, "roleDesc": {"type":"string","description":"描述"},
+        "status": {"type":"integer"}, "createTime": {"type":"string"}
+      } },
+      "RListSysRole": { "type":"object","properties":{"code":{"type":"integer"},"msg":{"type":"string"},"data":{"type":"array","items":{"$ref":"#/components/schemas/SysRole"}}}},
+      "SysDept": { "type": "object", "properties": {
+        "deptId": {"type":"integer"}, "name": {"type":"string","description":"部门名称"},
+        "parentId": {"type":"integer","description":"父部门ID"},"sortOrder": {"type":"integer","description":"排序"},
+        "leader": {"type":"string","description":"负责人"},"phone": {"type":"string","description":"联系电话"}
+      } },
+      "RListSysDept": { "type":"object","properties":{"code":{"type":"integer"},"msg":{"type":"string"},"data":{"type":"array","items":{"$ref":"#/components/schemas/SysDept"}}}},
+      "SysMenu": { "type": "object", "properties": {
+        "menuId": {"type":"integer"}, "name": {"type":"string","description":"菜单名称"},
+        "parentId": {"type":"integer"}, "path": {"type":"string"}, "icon": {"type":"string"},
+        "sortOrder": {"type":"integer"}, "type": {"type":"integer","description":"0-目录 1-菜单 2-按钮"},
+        "permission": {"type":"string","description":"权限标识"}
+      } },
+      "RListSysMenu": { "type":"object","properties":{"code":{"type":"integer"},"msg":{"type":"string"},"data":{"type":"array","items":{"$ref":"#/components/schemas/SysMenu"}}}},
+      "SysPost": { "type": "object", "properties": {
+        "postId": {"type":"integer"}, "postName": {"type":"string","description":"岗位名称"},
+        "postCode": {"type":"string","description":"岗位编码"}, "postSort": {"type":"integer","description":"排序"}
+      } },
+      "RListSysPost": { "type":"object","properties":{"code":{"type":"integer"},"msg":{"type":"string"},"data":{"type":"array","items":{"$ref":"#/components/schemas/SysPost"}}}}
+    }
+  }
+}

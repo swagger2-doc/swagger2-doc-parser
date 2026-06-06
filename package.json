@@ -2,12 +2,22 @@
   "name": "swagger2-doc-parser",
   "version": "1.0.0",
   "description": "解析swagger2文档的JSON文件，转换为特定语言(ts、js和dart)接口代码。",
-  "main": "lib/index.js",
+  "main": "dist/index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "tsx src/index.ts",
+    "build": "tsc && vite build",
+    "build:tsc": "tsc --noEmit",
+    "prepublishOnly": "npm run build",
+    "test": "npm run test:ts && npm run test:dart && npm run test:js",
+    "test:dart": "npx tsx test/gen-api.ts ./test/api-doc.json ./test/config-parsedart.esm.js ./test/output-dart",
+    "test:js": "npx tsx test/gen-api.ts ./test/api-doc.json ./test/config-parsets.esm.js ./test/output-js",
+    "test:ts": "npx tsx test/gen-api.ts ./test/api-doc.json ./test/config-parsets.esm.js ./test/output-ts",
+    "test:fetch": "npx tsx test/get-api.ts"
   },
-  "bin": "lib/index.js",
+  "bin": {
+    "swagger2-doc-parser": "./dist/index.js"
+  },
   "repository": {
     "type": "git",
     "url": "git@gitee.com:swagger2-doc/swagger2-doc-parser.git"
@@ -21,5 +31,12 @@
   "dependencies": {
     "commander": "^13.1.0",
     "iconv-lite": "^0.6.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vite-plugin-node": "^8.0.0"
   }
 }

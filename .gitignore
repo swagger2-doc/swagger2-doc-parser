@@ -2,7 +2,13 @@ output/
 api-doc.json
 node_modules/
 target/
+dist/
 .vscode/
 *.rdb
 .idea/
 .DS_Store
+package-lock.json
+yarn.lock
+
+__pycache__/
+.env

@@ -1,0 +1,13 @@
+#!/bin/bash
+BACKEND_URL="${1:-http://localhost:8080}"
+DOC_FILE="./scripts/api-doc.json"
+CONFIG_FILE="./scripts/config.ts.js"
+OUTPUT_DIR="./src/controllers"
+echo "================================================"
+echo "swagger2-doc-parser API Code Generation - React TS"
+echo "================================================"
+echo "[1/2] Fetching Swagger doc from $BACKEND_URL..."
+swagger2-doc-parser fetch "$BACKEND_URL/api-json" -d "$DOC_FILE"
+echo "[2/2] Generating code to $OUTPUT_DIR..."
+swagger2-doc-parser gen -c "$CONFIG_FILE" -o "$OUTPUT_DIR" -d "$DOC_FILE"
+echo "Done"
