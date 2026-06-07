@@ -233,7 +233,7 @@ paths:
             $ref: '#/definitions/response.Response'
       summary: 创建部门
       tags:
-      - 部门管理
+      - DeptController
   /api/v1/dept/{id}:
     get:
       parameters:
@@ -372,7 +372,7 @@ paths:
             $ref: '#/definitions/response.Response'
       summary: 创建角色
       tags:
-      - 角色管理
+      - RoleController
     put:
       consumes:
       - application/json
@@ -392,7 +392,7 @@ paths:
             $ref: '#/definitions/response.Response'
       summary: 更新角色
       tags:
-      - 角色管理
+      - RoleController
   /api/v1/role/{id}:
     delete:
       parameters:
@@ -408,7 +408,7 @@ paths:
             $ref: '#/definitions/response.Response'
       summary: 删除角色
       tags:
-      - 角色管理
+      - RoleController
     get:
       parameters:
       - description: 角色ID
@@ -449,7 +449,7 @@ paths:
               type: object
       summary: 获取角色列表
       tags:
-      - 角色管理
+      - RoleController
   /api/v1/role/page:
     get:
       consumes:
@@ -492,7 +492,7 @@ paths:
             $ref: '#/definitions/response.Response'
       summary: 创建用户
       tags:
-      - 用户管理
+      - UserController
     put:
       consumes:
       - application/json
@@ -513,7 +513,7 @@ paths:
             $ref: '#/definitions/response.Response'
       summary: 更新用户
       tags:
-      - 用户管理
+      - UserController
   /api/v1/user/{id}:
     delete:
       consumes:
@@ -534,7 +534,7 @@ paths:
             $ref: '#/definitions/response.Response'
       summary: 删除用户
       tags:
-      - 用户管理
+      - UserController
     get:
       consumes:
       - application/json
@@ -585,7 +585,7 @@ paths:
               type: object
       summary: 获取用户列表
       tags:
-      - 用户管理
+      - UserController
   /api/v1/user/page:
     get:
       consumes:

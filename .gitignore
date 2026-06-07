@@ -10,5 +10,9 @@ dist/
 package-lock.json
 yarn.lock
 
+pubspec.lock
+
 __pycache__/
 .env
+
+build/

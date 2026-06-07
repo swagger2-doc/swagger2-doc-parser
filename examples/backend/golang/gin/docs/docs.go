@@ -33,7 +33,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "部门管理"
+                    "DeptController"
                 ],
                 "summary": "创建部门",
                 "parameters": [
@@ -276,7 +276,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "角色管理"
+                    "RoleController"
                 ],
                 "summary": "更新角色",
                 "parameters": [
@@ -307,7 +307,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "角色管理"
+                    "RoleController"
                 ],
                 "summary": "创建角色",
                 "parameters": [
@@ -334,7 +334,7 @@ const docTemplate = `{
         "/api/v1/role/list": {
             "get": {
                 "tags": [
-                    "角色管理"
+                    "RoleController"
                 ],
                 "summary": "获取角色列表",
                 "responses": {
@@ -443,7 +443,7 @@ const docTemplate = `{
             },
             "delete": {
                 "tags": [
-                    "角色管理"
+                    "RoleController"
                 ],
                 "summary": "删除角色",
                 "parameters": [
@@ -475,7 +475,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "用户管理"
+                    "UserController"
                 ],
                 "summary": "更新用户",
                 "parameters": [
@@ -507,7 +507,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "用户管理"
+                    "UserController"
                 ],
                 "summary": "创建用户",
                 "parameters": [
@@ -541,7 +541,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "用户管理"
+                    "UserController"
                 ],
                 "summary": "获取用户列表",
                 "responses": {
@@ -665,7 +665,7 @@ const docTemplate = `{
                     "application/json"
                 ],
                 "tags": [
-                    "用户管理"
+                    "UserController"
                 ],
                 "summary": "删除用户",
                 "parameters": [
