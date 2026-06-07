@@ -1,6 +1,9 @@
 package router
 
 import (
+	"io"
+	"os"
+
 	"github.com/gin-gonic/gin"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
@@ -20,6 +23,19 @@ func SetupRouter(r *gin.Engine) {
 
 	// API v1 routes
 	v1 := r.Group("/api/v1")
+
+	// API 文档 JSON 规范文件
+	v1.GET("/api-docs.json", func(c *gin.Context) {
+		f, err := os.Open("docs/swagger.json")
+		if err != nil {
+			c.JSON(500, gin.H{"error": "swagger.json not found"})
+			return
+		}
+		defer f.Close()
+		data, _ := io.ReadAll(f)
+		c.Header("Content-Type", "application/json")
+		c.String(200, string(data))
+	})
 
 	// user routes
 	u := v1.Group("/user")
@@ -78,7 +94,7 @@ const reDocHTML = `<!DOCTYPE html>
   <div id="redoc-container"></div>
   <script src="https://cdn.jsdelivr.net/npm/redoc@next/bundles/redoc.standalone.js"></script>
   <script>
-    Redoc.init("/swagger-ui/doc.json", {}, document.getElementById("redoc-container"));
+    Redoc.init("/api/v1/api-docs.json", {}, document.getElementById("redoc-container"));
   </script>
 </body>
 </html>`

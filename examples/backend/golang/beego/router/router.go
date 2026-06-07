@@ -1,6 +1,9 @@
 package router
 
 import (
+	"io"
+	"os"
+
 	beego "github.com/beego/beego/v2/server/web"
 	"github.com/beego/beego/v2/server/web/context"
 
@@ -25,6 +28,19 @@ func SetupRouter() {
 	beego.Get("/redoc", func(ctx *context.Context) {
 		ctx.Output.Header("Content-Type", "text/html; charset=utf-8")
 		ctx.Output.Body([]byte(reDocHTML))
+	})
+
+	// API 文档 JSON 规范文件
+	beego.Get("/api/v1/api-docs.json", func(ctx *context.Context) {
+		f, err := os.Open("docs/swagger.json")
+		if err != nil {
+			ctx.Output.JSON(map[string]string{"error": "swagger.json not found"}, false, false)
+			return
+		}
+		defer f.Close()
+		data, _ := io.ReadAll(f)
+		ctx.Output.Header("Content-Type", "application/json")
+		ctx.Output.Body(data)
 	})
 
 	// 注册 API v1 路由（Namespace）
@@ -80,7 +96,7 @@ const reDocHTML = `<!DOCTYPE html>
   <div id="redoc-container"></div>
   <script src="https://cdn.jsdelivr.net/npm/redoc@next/bundles/redoc.standalone.js"></script>
   <script>
-    Redoc.init("/swagger/doc.json", {}, document.getElementById("redoc-container"));
+    Redoc.init("/api/v1/api-docs.json", {}, document.getElementById("redoc-container"));
   </script>
 </body>
 </html>`

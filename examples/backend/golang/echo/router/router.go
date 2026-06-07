@@ -1,6 +1,9 @@
 package router
 
 import (
+	"io"
+	"os"
+
 	"github.com/labstack/echo/v4"
 	echoSwagger "github.com/swaggo/echo-swagger"
 
@@ -23,6 +26,17 @@ func SetupRouter(e *echo.Echo) {
 
 	// API v1 routes
 	v1 := e.Group("/api/v1")
+
+	// API 文档 JSON 规范文件
+	v1.GET("/api-docs.json", func(c echo.Context) error {
+		f, err := os.Open("docs/swagger.json")
+		if err != nil {
+			return c.JSON(500, map[string]string{"error": "swagger.json not found"})
+		}
+		defer f.Close()
+		data, _ := io.ReadAll(f)
+		return c.JSONBlob(200, data)
+	})
 
 	// User routes
 	userCtrl := controllers.NewUserController()
@@ -83,7 +97,7 @@ const reDocHTML = `<!DOCTYPE html>
   <div id="redoc-container"></div>
   <script src="https://cdn.jsdelivr.net/npm/redoc@next/bundles/redoc.standalone.js"></script>
   <script>
-    Redoc.init("/swagger-ui/doc.json", {}, document.getElementById("redoc-container"));
+    Redoc.init("/api/v1/api-docs.json", {}, document.getElementById("redoc-container"));
   </script>
 </body>
 </html>`
