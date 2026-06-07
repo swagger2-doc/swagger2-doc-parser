@@ -1,5 +1,6 @@
 output/
-api-doc.json
+test/output-*/
+test/api-doc.json
 node_modules/
 target/
 dist/
