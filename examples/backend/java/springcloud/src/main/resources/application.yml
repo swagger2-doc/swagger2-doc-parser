@@ -4,28 +4,20 @@ server:
 spring:
   application:
     name: springcloud-demo
-
   datasource:
-    url: jdbc:mysql://localhost:3306/swagger2_doc?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
-    username: root
-    password: root
-    driver-class-name: com.mysql.cj.jdbc.Driver
-
-  cloud:
-    gateway:
-      enabled: true
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://localhost:3306/swagger2_doc?serverTimezone=Asia/Shanghai&useSSL=false
+      username: root
+      password: gin-job
 
 mybatis-plus:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
-    map-underscore-to-camel-case: true
-  global-config:
-    db-config:
-      id-type: auto
+  type-enums-package: com.example.cloud.api.enums
 
-eureka:
-  client:
-    service-url:
-      defaultZone: http://localhost:8761/eureka/
-    register-with-eureka: true
-    fetch-registry: true
+springdoc:
+  api-docs:
+    path: /api/v1/api-docs.json
+  swagger-ui:
+    path: /swagger-ui

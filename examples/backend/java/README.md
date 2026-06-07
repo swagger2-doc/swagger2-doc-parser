@@ -90,9 +90,12 @@
 
 所有项目都必须提供以下端点：
 
-| 路径 | 说明 |
-|------|------|
-| `/api/v1/*` | 业务 API 接口 |
+| 路径 | 说明 | 生成方式 |
+|------|------|---------|
+| `/swagger-ui` | Swagger UI 交互式文档 | Express：swagger-ui-express；Koa：koa2-swagger-ui |
+| `/redoc` | ReDoc 文档 | swagger-jsdoc 配置 |
+| `/api/v1/api-docs.json` | OpenAPI JSON 规范文件 | 手动实现 |
+| `/api/v1/*` | 业务 API 接口 | 各项目路由注册 |
 
 ### API 统一返回格式
 

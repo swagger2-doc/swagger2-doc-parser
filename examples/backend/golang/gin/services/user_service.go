@@ -3,57 +3,47 @@ package services
 import (
 	"github.com/swagger2-doc/golang-gin-api-server/dao"
 	"github.com/swagger2-doc/golang-gin-api-server/models"
-	"github.com/swagger2-doc/golang-gin-api-server/schemas/response"
 )
 
-func GetUserPage() *response.Response {
-	data, err := dao.GetUserPage()
-	if err != nil {
-		return response.Error(err.Error(), 500)
-	}
-	return response.Success(data)
+// UserService 用户业务逻辑
+type UserService struct{}
+
+func (s *UserService) GetPage() (interface{}, error) {
+	return dao.GetUserPage()
 }
 
-func GetUserList() *response.Response {
-	data, err := dao.GetUserList()
-	if err != nil {
-		return response.Error(err.Error(), 500)
-	}
-	return response.Success(data)
+func (s *UserService) GetList() (interface{}, error) {
+	return dao.GetUserList()
 }
 
-func GetUserDetail(id int64) *response.Response {
-	data, err := dao.GetUserById(id)
-	if err != nil {
-		return response.NotFound()
-	}
-	return response.Success(data)
+func (s *UserService) GetByID(id int64) (interface{}, error) {
+	return dao.GetUserById(id)
 }
 
-func CreateUser(username, password, nickname, mobile string, deptId int64) *response.Response {
+func (s *UserService) Create(u *models.User) error {
 	user := &models.SysUser{
-		Username: username,
-		Password: password,
-		Nickname: &nickname,
-		Mobile:   &mobile,
-		DeptId:   &deptId,
+		Username: u.Username,
+		Password: u.Password,
+		Nickname: &u.Nickname,
+		Mobile:   &u.Mobile,
+		Email:    &u.Email,
+		DeptId:   &u.DeptID,
+		Status:   u.Status,
 	}
-	if err := dao.CreateUser(user); err != nil {
-		return response.Error(err.Error(), 500)
-	}
-	return response.Created()
+	return dao.CreateUser(user)
 }
 
-func UpdateUser(id int64, data map[string]interface{}) *response.Response {
-	if err := dao.UpdateUser(id, data); err != nil {
-		return response.Error(err.Error(), 500)
+func (s *UserService) Update(u *models.User) error {
+	data := map[string]interface{}{
+		"username": u.Username,
+		"nickname": u.Nickname,
+		"mobile":   u.Mobile,
+		"email":    u.Email,
+		"status":   u.Status,
 	}
-	return response.Updated()
+	return dao.UpdateUser(u.UserID, data)
 }
 
-func DeleteUser(id int64) *response.Response {
-	if err := dao.DeleteUser(id); err != nil {
-		return response.Error(err.Error(), 500)
-	}
-	return response.Deleted()
+func (s *UserService) Delete(id int64) error {
+	return dao.DeleteUser(id)
 }

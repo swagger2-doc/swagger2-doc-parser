@@ -1,0 +1,34 @@
+basePath: /api/v1
+externalDocs:
+  description: OpenAPI
+  url: https://swagger.io/resources/open-api/
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger2doc.com
+    name: Swagger2Doc Team
+    url: http://swagger2doc.com
+  description: Beego + GORM 示例项目 API 文档
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Swagger2Doc - Beego API
+  version: 1.0.0
+paths:
+  /:
+    get:
+      responses: {}
+    post:
+      responses: {}
+  /:id:
+    delete:
+      responses: {}
+    get:
+      responses: {}
+    put:
+      responses: {}
+securityDefinitions:
+  BasicAuth:
+    type: basic
+swagger: "2.0"

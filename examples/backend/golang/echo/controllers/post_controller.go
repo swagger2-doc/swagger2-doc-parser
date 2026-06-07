@@ -16,6 +16,14 @@ func NewPostController() *PostController {
 	return &PostController{service: services.NewPostService()}
 }
 
+// GetPostPage  godoc
+// @Summary      获取岗位分页列表
+// @Description  分页查询系统岗位
+// @Tags        PostController
+// @Accept      json
+// @Produce     json
+// @Success     200 {object} response.Response{data=[]models.SysPost}
+// @Router      /api/v1/post/page [get]
 func (ctr *PostController) GetPage(c echo.Context) error {
 	posts, err := ctr.service.GetPage()
 	if err != nil {

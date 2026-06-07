@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    druid:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://localhost:3306/swagger2_doc?serverTimezone=Asia/Shanghai&useSSL=false
+      username: root
+      password: gin-job
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  type-enums-package: com.neko.seed.api.enums
+
+springdoc:
+  api-docs:
+    path: /api/v1/api-docs.json
+  swagger-ui:
+    path: /swagger-ui

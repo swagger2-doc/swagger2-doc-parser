@@ -4,10 +4,30 @@ import (
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 
-	"github.com/swagger2-doc/golang-echo-api-server/controllers"
 	"github.com/swagger2-doc/golang-echo-api-server/dao"
+	_ "github.com/swagger2-doc/golang-echo-api-server/docs"
+	"github.com/swagger2-doc/golang-echo-api-server/router"
 )
 
+// @title           Swagger2Doc - Echo API
+// @version         1.0.0
+// @description     Echo + GORM 示例项目 API 文档
+// @termsOfService  http://swagger.io/terms/
+
+// @contact.name   Swagger2Doc Team
+// @contact.url    http://swagger2doc.com
+// @contact.email  support@swagger2doc.com
+
+// @license.name  Apache 2.0
+// @license.url   http://www.apache.org/licenses/LICENSE-2.0.html
+
+// @host      localhost:8080
+// @BasePath  /api/v1
+
+// @securityDefinitions.basic  BasicAuth
+
+// @externalDocs.description  OpenAPI
+// @externalDocs.url          https://swagger.io/resources/open-api/
 func main() {
 	dao.InitDB()
 
@@ -15,56 +35,7 @@ func main() {
 	e.Use(middleware.Logger())
 	e.Use(middleware.Recover())
 
-	// Health check
-	e.GET("/health", func(c echo.Context) error {
-		return c.JSON(200, map[string]string{"status": "ok"})
-	})
-
-	// User routes
-	userCtrl := controllers.NewUserController()
-	u := e.Group("/api/user")
-	{
-		u.GET("/page", userCtrl.GetPage)
-		u.GET("/:id", userCtrl.GetByID)
-		u.POST("", userCtrl.Create)
-		u.PUT("/:id", userCtrl.Update)
-		u.DELETE("/:id", userCtrl.Delete)
-	}
-
-	// Role routes
-	roleCtrl := controllers.NewRoleController()
-	ro := e.Group("/api/role")
-	{
-		ro.GET("/page", roleCtrl.GetPage)
-		ro.GET("/:id", roleCtrl.GetByID)
-		ro.POST("", roleCtrl.Create)
-		ro.PUT("/:id", roleCtrl.Update)
-		ro.DELETE("/:id", roleCtrl.Delete)
-	}
-
-	// Dept routes
-	deptCtrl := controllers.NewDeptController()
-	d := e.Group("/api/dept")
-	{
-		d.GET("/tree", deptCtrl.GetTree)
-		d.GET("/:id", deptCtrl.GetByID)
-		d.POST("", deptCtrl.Create)
-	}
-
-	// Menu routes
-	menuCtrl := controllers.NewMenuController()
-	m := e.Group("/api/menu")
-	{
-		m.GET("/tree", menuCtrl.GetTree)
-		m.GET("/:id", menuCtrl.GetByID)
-	}
-
-	// Post routes
-	postCtrl := controllers.NewPostController()
-	p := e.Group("/api/post")
-	{
-		p.GET("/page", postCtrl.GetPage)
-	}
+	router.SetupRouter(e)
 
 	e.Logger.Fatal(e.Start(":8080"))
 }

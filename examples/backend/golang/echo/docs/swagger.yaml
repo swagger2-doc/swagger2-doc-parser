@@ -1,0 +1,548 @@
+basePath: /api/v1
+definitions:
+  models.SysDept:
+    properties:
+      create_by:
+        type: string
+      create_time:
+        type: string
+      dept_id:
+        type: integer
+      leader:
+        type: string
+      name:
+        type: string
+      parent_id:
+        type: integer
+      phone:
+        type: string
+      sort_order:
+        type: integer
+      status:
+        type: integer
+      update_by:
+        type: string
+      update_time:
+        type: string
+    type: object
+  models.SysMenu:
+    properties:
+      component:
+        type: string
+      create_by:
+        type: string
+      create_time:
+        type: string
+      icon:
+        type: string
+      menu_id:
+        type: integer
+      name:
+        type: string
+      parent_id:
+        type: integer
+      path:
+        type: string
+      permission:
+        type: string
+      sort_order:
+        type: integer
+      status:
+        type: integer
+      type:
+        type: integer
+      update_by:
+        type: string
+      update_time:
+        type: string
+      visible:
+        type: integer
+    type: object
+  models.SysPost:
+    properties:
+      create_by:
+        type: string
+      create_time:
+        type: string
+      post_code:
+        type: string
+      post_id:
+        type: integer
+      post_name:
+        type: string
+      post_sort:
+        type: integer
+      remark:
+        type: string
+      status:
+        type: integer
+      update_by:
+        type: string
+      update_time:
+        type: string
+    type: object
+  models.SysRole:
+    properties:
+      create_by:
+        type: string
+      create_time:
+        type: string
+      role_code:
+        type: string
+      role_desc:
+        type: string
+      role_id:
+        type: integer
+      role_name:
+        type: string
+      status:
+        type: integer
+      update_by:
+        type: string
+      update_time:
+        type: string
+    type: object
+  models.SysUser:
+    properties:
+      avatar:
+        type: string
+      create_by:
+        type: string
+      create_time:
+        type: string
+      dept_id:
+        type: integer
+      email:
+        type: string
+      mobile:
+        type: string
+      nickname:
+        type: string
+      status:
+        type: integer
+      update_by:
+        type: string
+      update_time:
+        type: string
+      user_id:
+        type: integer
+      username:
+        type: string
+    type: object
+  response.Response:
+    properties:
+      code:
+        type: integer
+      data: {}
+      msg:
+        type: string
+    type: object
+externalDocs:
+  description: OpenAPI
+  url: https://swagger.io/resources/open-api/
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger2doc.com
+    name: Swagger2Doc Team
+    url: http://swagger2doc.com
+  description: Echo + GORM 示例项目 API 文档
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Swagger2Doc - Echo API
+  version: 1.0.0
+paths:
+  /api/v1/dept:
+    post:
+      consumes:
+      - application/json
+      description: 创建新部门
+      parameters:
+      - description: 部门信息
+        in: body
+        name: dept
+        required: true
+        schema:
+          $ref: '#/definitions/models.SysDept'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 创建部门
+      tags:
+      - DeptController
+  /api/v1/dept/{id}:
+    get:
+      consumes:
+      - application/json
+      description: 根据部门ID获取部门详细信息
+      parameters:
+      - description: 部门ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.SysDept'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 根据ID获取部门
+      tags:
+      - DeptController
+  /api/v1/dept/tree:
+    get:
+      consumes:
+      - application/json
+      description: 获取部门树形结构
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.SysDept'
+                  type: array
+              type: object
+      summary: 获取部门树
+      tags:
+      - DeptController
+  /api/v1/menu/{id}:
+    get:
+      consumes:
+      - application/json
+      description: 根据菜单ID获取菜单详细信息
+      parameters:
+      - description: 菜单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.SysMenu'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 根据ID获取菜单
+      tags:
+      - MenuController
+  /api/v1/menu/tree:
+    get:
+      consumes:
+      - application/json
+      description: 获取菜单树形结构
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.SysMenu'
+                  type: array
+              type: object
+      summary: 获取菜单树
+      tags:
+      - MenuController
+  /api/v1/post/page:
+    get:
+      consumes:
+      - application/json
+      description: 分页查询系统岗位
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.SysPost'
+                  type: array
+              type: object
+      summary: 获取岗位分页列表
+      tags:
+      - PostController
+  /api/v1/role:
+    post:
+      consumes:
+      - application/json
+      description: 创建新角色
+      parameters:
+      - description: 角色信息
+        in: body
+        name: role
+        required: true
+        schema:
+          $ref: '#/definitions/models.SysRole'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 创建角色
+      tags:
+      - RoleController
+  /api/v1/role/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID删除角色（软删除）
+      parameters:
+      - description: 角色ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 删除角色
+      tags:
+      - RoleController
+    get:
+      consumes:
+      - application/json
+      description: 根据角色ID获取角色详细信息
+      parameters:
+      - description: 角色ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.SysRole'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 根据ID获取角色
+      tags:
+      - RoleController
+    put:
+      consumes:
+      - application/json
+      description: 更新角色信息
+      parameters:
+      - description: 角色ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 角色信息
+        in: body
+        name: role
+        required: true
+        schema:
+          $ref: '#/definitions/models.SysRole'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 更新角色
+      tags:
+      - RoleController
+  /api/v1/role/page:
+    get:
+      consumes:
+      - application/json
+      description: 分页查询系统角色
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.SysRole'
+                  type: array
+              type: object
+      summary: 获取角色分页列表
+      tags:
+      - RoleController
+  /api/v1/user:
+    post:
+      consumes:
+      - application/json
+      description: 创建新用户
+      parameters:
+      - description: 用户信息
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/models.SysUser'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 创建用户
+      tags:
+      - UserController
+  /api/v1/user/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 根据ID删除用户（软删除）
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 删除用户
+      tags:
+      - UserController
+    get:
+      consumes:
+      - application/json
+      description: 根据用户ID获取用户详细信息
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/models.SysUser'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 根据ID获取用户
+      tags:
+      - UserController
+    put:
+      consumes:
+      - application/json
+      description: 更新用户信息
+      parameters:
+      - description: 用户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 用户信息
+        in: body
+        name: user
+        required: true
+        schema:
+          $ref: '#/definitions/models.SysUser'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: 更新用户
+      tags:
+      - UserController
+  /api/v1/user/page:
+    get:
+      consumes:
+      - application/json
+      description: 分页查询系统用户
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/models.SysUser'
+                  type: array
+              type: object
+      summary: 获取用户分页列表
+      tags:
+      - UserController
+securityDefinitions:
+  BasicAuth:
+    type: basic
+swagger: "2.0"
