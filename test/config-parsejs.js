@@ -1,42 +1,50 @@
-/* eslint-disable */
-var DEFINITION_FILE_EXT = 'js'
+var DEFINITION_FILE_EXT = 'ts'
 
-function classTmpl(className, methods, refs) {
+
+function nameToCaml(name) {
+    if(name.includes('.')) {
+        return name.split('.').pop()
+    }
+    return name
+}
+
+
+function classTmpl(ClassName, ClassMethods, REFS) {
   return `/* eslint-disable */
-import request from '@/utils/request'
-${refs}
-export class ${className} {
-  ${methods}
+import request from '~/utils/request';
+${REFS}
+
+export class ${ClassName} {
+${ClassMethods}
 }`
 }
 
 function methodTmpl(api) {
-  var OperationId = api.operationId
+  var OperationId = api.operationId.replace(/\_\d+$/, '')
   var Summary = api.summary
   var Path = api.path
   var Method = api.method
-  var BaseUrl = api.basePath
-  var host = api.host
+  var Host = api.host
   var UpperMethod = Method.toUpperCase()
 
   var paramsRegex = /(\{\w+\})/gm
   var params = Path.match(paramsRegex) || []
-  var _url = BaseUrl + Path
-  var pathUrl = BaseUrl + Path
+  var _url = Path
+  var pathUrl = Path
   var paramsArgs = []
   for (var i = 0; i < params.length; i++) {
-    var pathParam = params[i].replace(/[\{\}]/g, '')
-    _url = _url.replace(params[i], '${' + pathParam + '}')
-    paramsArgs.push(`${pathParam}, `)
+    var param = params[i].replace(/[\{\}]/g, '')
+    _url = _url.replace(params[i], '${' + param + '}')
+    paramsArgs.push(`${param}, `)
   }
 
   var queryArgs = []
   var queryStrArray = []
   if (api.queryParams) {
-    for (var j = 0; j < api.queryParams.length; j++) {
-      var param = api.queryParams[j]
+    for (var i = 0; i < api.queryParams.length; i++) {
+      var param = api.queryParams[i]
       var paramName = param.name
-      queryStrArray.push(`${paramName}=\$\{${paramName} || '' \}`)
+      queryStrArray.push(`${paramName}=\$\{${paramName} ?? "" \}`)
       queryArgs.push(`${paramName}, `)
     }
     if (queryStrArray.length > 0) {
@@ -51,7 +59,7 @@ function methodTmpl(api) {
   /** ${Summary} */
   static async ${OperationId} (${paramsArgs.join('')}${queryArgs.join('')}${ParseBodyParam || ''}headers) {
     return request(\`${_url}\`, {
-      baseURL: ${host},
+      baseURL: ${Host},
       method: '${UpperMethod}',
       data: ${!ParseBodyParam ? 'null' : 'JSON.stringify(data)'},
       headers: headers
@@ -64,7 +72,7 @@ function methodTmpl(api) {
   /** ${Summary} */
   static async ${OperationId} (${paramsArgs.join('')}${queryArgs.join('')}headers) {
     return request(\`${_url}\`, {
-      baseURL: ${host},
+      baseURL: ${Host},
       method: '${UpperMethod}',
       headers: headers
     })
@@ -74,24 +82,10 @@ function methodTmpl(api) {
   return ''
 }
 
-const nameMaps = {
-  '接口返回对象': 'Result',
-  '对象': 'VO',
-}
-
-function nameToCaml (str) {
-  Object.keys(nameMaps).map((key) => {
-    if (str.includes(key)) {
-      str = str.replace(key, nameMaps[key])
-    }
-  })
-  return str
-}
-
 module.exports = {
   DEFINITION_FILE_EXT: DEFINITION_FILE_EXT,
   shouldGenDefinition: false,
   classTmpl: classTmpl,
   methodTmpl: methodTmpl,
-  nameToCaml
+  nameToCaml: nameToCaml
 }

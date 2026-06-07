@@ -9,9 +9,9 @@
     "build": "tsc && vite build",
     "build:tsc": "tsc --noEmit",
     "prepublishOnly": "npm run build",
-    "test": "npm run test:ts && npm run test:dart && npm run test:js",
+    "test": "npm run test:fetch && npm run test:ts && npm run test:dart && npm run test:js",
     "test:dart": "npx tsx test/gen-api.ts ./test/api-doc.json ./test/config-parsedart.esm.js ./test/output-dart",
-    "test:js": "npx tsx test/gen-api.ts ./test/api-doc.json ./test/config-parsets.esm.js ./test/output-js",
+    "test:js": "npx tsx test/gen-api.ts ./test/api-doc.json ./test/config-parsejs.esm.js ./test/output-js",
     "test:ts": "npx tsx test/gen-api.ts ./test/api-doc.json ./test/config-parsets.esm.js ./test/output-ts",
     "test:fetch": "npx tsx test/get-api.ts"
   },
