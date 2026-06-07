@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../controllers/用户管理.dart' as api;
+import '../controllers/UserController.dart';
 
 class UserPage extends StatefulWidget {
   @override
@@ -7,6 +7,7 @@ class UserPage extends StatefulWidget {
 }
 
 class _UserPageState extends State<UserPage> {
+  final UserController _controller = UserController();
   List<dynamic> _users = [];
   bool _loading = false;
 
@@ -16,7 +17,7 @@ class _UserPageState extends State<UserPage> {
   Future<void> _loadData() async {
     setState(() => _loading = true);
     try {
-      final res = await api.用户管理.page({});
+      final res = await _controller.page({});
       setState(() => _users = res['data'] ?? []);
     } catch (e) { print(e); }
     setState(() => _loading = false);

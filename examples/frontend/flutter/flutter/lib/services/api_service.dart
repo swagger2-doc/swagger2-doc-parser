@@ -7,7 +7,7 @@ class ApiService {
   static String url(String path) => '$baseUrl$path';
 
   static Future<Map<String, dynamic>> get(String path,
-      {Map<String, String>? headers}) async {
+      [Map<String, String>? headers]) async {
     final response = await http.get(Uri.parse(url(path)),
         headers: headers ?? getHeader());
     if (response.statusCode == 200) {
@@ -37,7 +37,7 @@ class ApiService {
   }
 
   static Future<Map<String, dynamic>> delete(String path,
-      {Map<String, String>? headers}) async {
+      [Map<String, String>? headers]) async {
     final response = await http.delete(Uri.parse(url(path)),
         headers: headers ?? getHeader());
     if (response.statusCode == 200) {

@@ -16,12 +16,12 @@ class RoleController {
     return response;
   }
   /// Create role
-  Future<dynamic> role([dynamic headers]) async {
+  Future<dynamic> create([dynamic headers]) async {
     final response = await ApiService.post('/api/role', null, headers);
     return response;
   }
   /// Update role
-  Future<dynamic> role([dynamic headers]) async {
+  Future<dynamic> update([dynamic headers]) async {
     final response = await ApiService.put('/api/role', null, headers);
     return response;
   }

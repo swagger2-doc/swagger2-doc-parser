@@ -16,12 +16,12 @@ class UserController {
     return response;
   }
   /// Create user
-  Future<dynamic> user([dynamic headers]) async {
+  Future<dynamic> create([dynamic headers]) async {
     final response = await ApiService.post('/api/user', null, headers);
     return response;
   }
   /// Update user
-  Future<dynamic> user([dynamic headers]) async {
+  Future<dynamic> update([dynamic headers]) async {
     final response = await ApiService.put('/api/user', null, headers);
     return response;
   }
