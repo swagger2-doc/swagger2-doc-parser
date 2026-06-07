@@ -29,8 +29,16 @@ func (c *RoleController) URLMapping() {
 	c.Mapping("Delete", c.Delete)
 }
 
-// Post 创建角色
-// @router / [post]
+// Post Create role
+// @Summary Create role
+// @Tags RoleController
+// @Accept json
+// @Produce json
+// @Param body body models.SysRole true "Role info"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success, data:role_id"
+// @Failure 400 {object} map[string]interface{} "Invalid request body"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/roles [post]
 func (c *RoleController) Post() {
 	var role models.SysRole
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &role); err != nil {
@@ -47,8 +55,17 @@ func (c *RoleController) Post() {
 	c.ServeJSON()
 }
 
-// GetOne 根据ID获取角色
-// @router /:id [get]
+// GetOne Get role by ID
+// @Summary Get role by ID
+// @Tags RoleController
+// @Accept json
+// @Produce json
+// @Param id path int true "Role ID"
+// @Success 200 {object} models.SysRole "Success"
+// @Failure 400 {object} map[string]interface{} "Invalid id"
+// @Failure 404 {object} map[string]interface{} "Not found"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/roles/{id} [get]
 func (c *RoleController) GetOne() {
 	id, err := strconv.ParseInt(c.Ctx.Input.Param(":id"), 10, 64)
 	if err != nil {
@@ -66,8 +83,14 @@ func (c *RoleController) GetOne() {
 	c.ServeJSON()
 }
 
-// GetAll 获取角色列表
-// @router / [get]
+// GetAll Get role list
+// @Summary Get role list
+// @Tags RoleController
+// @Accept json
+// @Produce json
+// @Success 200 {object} []models.SysRole "Success"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/roles [get]
 func (c *RoleController) GetAll() {
 	roles, err := c.service.GetPage()
 	if err != nil {
@@ -79,8 +102,17 @@ func (c *RoleController) GetAll() {
 	c.ServeJSON()
 }
 
-// Put 更新角色
-// @router /:id [put]
+// Put Update role
+// @Summary Update role
+// @Tags RoleController
+// @Accept json
+// @Produce json
+// @Param id path int true "Role ID"
+// @Param body body object true "Update fields"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success"
+// @Failure 400 {object} map[string]interface{} "Invalid request"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/roles/{id} [put]
 func (c *RoleController) Put() {
 	id, err := strconv.ParseInt(c.Ctx.Input.Param(":id"), 10, 64)
 	if err != nil {
@@ -103,8 +135,16 @@ func (c *RoleController) Put() {
 	c.ServeJSON()
 }
 
-// Delete 删除角色
-// @router /:id [delete]
+// Delete Delete role
+// @Summary Delete role
+// @Tags RoleController
+// @Accept json
+// @Produce json
+// @Param id path int true "Role ID"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success"
+// @Failure 400 {object} map[string]interface{} "Invalid id"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/roles/{id} [delete]
 func (c *RoleController) Delete() {
 	id, err := strconv.ParseInt(c.Ctx.Input.Param(":id"), 10, 64)
 	if err != nil {

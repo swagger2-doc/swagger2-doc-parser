@@ -27,15 +27,32 @@ func (c *MenuController) URLMapping() {
 	c.Mapping("Delete", c.Delete)
 }
 
-// Post 创建菜单
-// @router / [post]
+// Post Create menu
+// @Summary Create menu
+// @Tags MenuController
+// @Accept json
+// @Produce json
+// @Param body body object true "Menu info"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success"
+// @Failure 400 {object} map[string]interface{} "Invalid request"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/menus [post]
 func (c *MenuController) Post() {
 	c.Data["json"] = map[string]interface{}{"code": 400, "msg": "not implemented"}
 	c.ServeJSON()
 }
 
-// GetOne 根据ID获取菜单
-// @router /:id [get]
+// GetOne Get menu by ID
+// @Summary Get menu by ID
+// @Tags MenuController
+// @Accept json
+// @Produce json
+// @Param id path int true "Menu ID"
+// @Success 200 {object} models.SysMenu "Success"
+// @Failure 400 {object} map[string]interface{} "Invalid id"
+// @Failure 404 {object} map[string]interface{} "Not found"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/menus/{id} [get]
 func (c *MenuController) GetOne() {
 	id, err := strconv.ParseInt(c.Ctx.Input.Param(":id"), 10, 64)
 	if err != nil {
@@ -53,8 +70,14 @@ func (c *MenuController) GetOne() {
 	c.ServeJSON()
 }
 
-// GetAll 获取菜单树
-// @router / [get]
+// GetAll Get menu tree
+// @Summary Get menu tree
+// @Tags MenuController
+// @Accept json
+// @Produce json
+// @Success 200 {object} []models.SysMenu "Success"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/menus [get]
 func (c *MenuController) GetAll() {
 	menus, err := c.service.GetTree()
 	if err != nil {
@@ -66,15 +89,32 @@ func (c *MenuController) GetAll() {
 	c.ServeJSON()
 }
 
-// Put 更新菜单
-// @router /:id [put]
+// Put Update menu
+// @Summary Update menu
+// @Tags MenuController
+// @Accept json
+// @Produce json
+// @Param id path int true "Menu ID"
+// @Param body body object true "Update fields"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success"
+// @Failure 400 {object} map[string]interface{} "Invalid request"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/menus/{id} [put]
 func (c *MenuController) Put() {
 	c.Data["json"] = map[string]interface{}{"code": 400, "msg": "not implemented"}
 	c.ServeJSON()
 }
 
-// Delete 删除菜单
-// @router /:id [delete]
+// Delete Delete menu
+// @Summary Delete menu
+// @Tags MenuController
+// @Accept json
+// @Produce json
+// @Param id path int true "Menu ID"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success"
+// @Failure 400 {object} map[string]interface{} "Invalid request"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/menus/{id} [delete]
 func (c *MenuController) Delete() {
 	c.Data["json"] = map[string]interface{}{"code": 400, "msg": "not implemented"}
 	c.ServeJSON()

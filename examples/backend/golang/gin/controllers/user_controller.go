@@ -56,7 +56,7 @@ func GetUserByID(c *gin.Context) {
 // CreateUser  godoc
 // @Summary      创建用户
 // @Description  创建新用户
-// @Tags        用户管理
+// @Tags        UserController
 // @Accept      json
 // @Produce     json
 // @Param       user body models.User true "用户信息"
@@ -78,7 +78,7 @@ func CreateUser(c *gin.Context) {
 // UpdateUser  godoc
 // @Summary      更新用户
 // @Description  更新用户信息
-// @Tags        用户管理
+// @Tags        UserController
 // @Accept      json
 // @Produce     json
 // @Param       user body models.User true "用户信息"
@@ -100,7 +100,7 @@ func UpdateUser(c *gin.Context) {
 // DeleteUser  godoc
 // @Summary      删除用户
 // @Description  根据ID删除用户（软删除）
-// @Tags        用户管理
+// @Tags        UserController
 // @Accept      json
 // @Produce     json
 // @Param       id path int true "用户ID"
@@ -118,7 +118,7 @@ func DeleteUser(c *gin.Context) {
 // ListUsers  godoc
 // @Summary      获取用户列表
 // @Description  获取所有未删除的用户列表
-// @Tags        用户管理
+// @Tags        UserController
 // @Accept      json
 // @Produce     json
 // @Success     200 {object} response.Response{data=[]models.SysUser}
@@ -162,7 +162,7 @@ func GetRoleByID(c *gin.Context) {
 
 // CreateRole  godoc
 // @Summary      创建角色
-// @Tags        角色管理
+// @Tags        RoleController
 // @Accept      json
 // @Produce     json
 // @Param       role body models.Role true "角色信息"
@@ -183,7 +183,7 @@ func CreateRole(c *gin.Context) {
 
 // UpdateRole  godoc
 // @Summary      更新角色
-// @Tags        角色管理
+// @Tags        RoleController
 // @Accept      json
 // @Produce     json
 // @Param       role body models.Role true "角色信息"
@@ -204,7 +204,7 @@ func UpdateRole(c *gin.Context) {
 
 // DeleteRole  godoc
 // @Summary      删除角色
-// @Tags        角色管理
+// @Tags        RoleController
 // @Param       id path int true "角色ID"
 // @Success     200 {object} response.Response
 // @Router      /api/v1/role/{id} [delete]
@@ -219,7 +219,7 @@ func DeleteRole(c *gin.Context) {
 
 // ListRoles  godoc
 // @Summary      获取角色列表
-// @Tags        角色管理
+// @Tags        RoleController
 // @Success     200 {object} response.Response{data=[]models.SysRole}
 // @Router      /api/v1/role/list [get]
 func ListRoles(c *gin.Context) { GetRolePage(c) }
@@ -259,7 +259,7 @@ func GetDeptByID(c *gin.Context) {
 
 // CreateDept  godoc
 // @Summary      创建部门
-// @Tags        部门管理
+// @Tags        DeptController
 // @Accept      json
 // @Produce     json
 // @Param       dept body models.Dept true "部门信息"

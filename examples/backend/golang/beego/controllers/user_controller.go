@@ -29,8 +29,16 @@ func (c *UserController) URLMapping() {
 	c.Mapping("Delete", c.Delete)
 }
 
-// Post 创建用户
-// @router / [post]
+// Post Create user
+// @Summary Create user
+// @Tags UserController
+// @Accept json
+// @Produce json
+// @Param body body models.SysUser true "User info"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success, data:user_id"
+// @Failure 400 {object} map[string]interface{} "Invalid request body"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/users [post]
 func (c *UserController) Post() {
 	var user models.SysUser
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &user); err != nil {
@@ -47,8 +55,17 @@ func (c *UserController) Post() {
 	c.ServeJSON()
 }
 
-// GetOne 根据ID获取用户
-// @router /:id [get]
+// GetOne Get user by ID
+// @Summary Get user by ID
+// @Tags UserController
+// @Accept json
+// @Produce json
+// @Param id path int true "User ID"
+// @Success 200 {object} models.SysUser "Success"
+// @Failure 400 {object} map[string]interface{} "Invalid id"
+// @Failure 404 {object} map[string]interface{} "Not found"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/users/{id} [get]
 func (c *UserController) GetOne() {
 	id, err := strconv.ParseInt(c.Ctx.Input.Param(":id"), 10, 64)
 	if err != nil {
@@ -66,8 +83,14 @@ func (c *UserController) GetOne() {
 	c.ServeJSON()
 }
 
-// GetAll 获取用户列表
-// @router / [get]
+// GetAll Get user list
+// @Summary Get user list
+// @Tags UserController
+// @Accept json
+// @Produce json
+// @Success 200 {object} []models.SysUser "Success"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/users [get]
 func (c *UserController) GetAll() {
 	users, err := c.service.GetPage()
 	if err != nil {
@@ -79,8 +102,17 @@ func (c *UserController) GetAll() {
 	c.ServeJSON()
 }
 
-// Put 更新用户
-// @router /:id [put]
+// Put Update user
+// @Summary Update user
+// @Tags UserController
+// @Accept json
+// @Produce json
+// @Param id path int true "User ID"
+// @Param body body object true "Update fields"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success"
+// @Failure 400 {object} map[string]interface{} "Invalid request"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/users/{id} [put]
 func (c *UserController) Put() {
 	id, err := strconv.ParseInt(c.Ctx.Input.Param(":id"), 10, 64)
 	if err != nil {
@@ -103,8 +135,16 @@ func (c *UserController) Put() {
 	c.ServeJSON()
 }
 
-// Delete 删除用户
-// @router /:id [delete]
+// Delete Delete user
+// @Summary Delete user
+// @Tags UserController
+// @Accept json
+// @Produce json
+// @Param id path int true "User ID"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success"
+// @Failure 400 {object} map[string]interface{} "Invalid id"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/users/{id} [delete]
 func (c *UserController) Delete() {
 	id, err := strconv.ParseInt(c.Ctx.Input.Param(":id"), 10, 64)
 	if err != nil {

@@ -29,8 +29,16 @@ func (c *DeptController) URLMapping() {
 	c.Mapping("Delete", c.Delete)
 }
 
-// Post 创建部门
-// @router / [post]
+// Post Create department
+// @Summary Create department
+// @Tags DeptController
+// @Accept json
+// @Produce json
+// @Param body body models.SysDept true "Department info"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success, data:dept_id"
+// @Failure 400 {object} map[string]interface{} "Invalid request body"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/depts [post]
 func (c *DeptController) Post() {
 	var dept models.SysDept
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &dept); err != nil {
@@ -47,8 +55,17 @@ func (c *DeptController) Post() {
 	c.ServeJSON()
 }
 
-// GetOne 根据ID获取部门
-// @router /:id [get]
+// GetOne Get department by ID
+// @Summary Get department by ID
+// @Tags DeptController
+// @Accept json
+// @Produce json
+// @Param id path int true "Department ID"
+// @Success 200 {object} models.SysDept "Success"
+// @Failure 400 {object} map[string]interface{} "Invalid id"
+// @Failure 404 {object} map[string]interface{} "Not found"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/depts/{id} [get]
 func (c *DeptController) GetOne() {
 	id, err := strconv.ParseInt(c.Ctx.Input.Param(":id"), 10, 64)
 	if err != nil {
@@ -66,8 +83,14 @@ func (c *DeptController) GetOne() {
 	c.ServeJSON()
 }
 
-// GetAll 获取部门树
-// @router / [get]
+// GetAll Get department tree
+// @Summary Get department tree
+// @Tags DeptController
+// @Accept json
+// @Produce json
+// @Success 200 {object} []models.SysDept "Success"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/depts [get]
 func (c *DeptController) GetAll() {
 	depts, err := c.service.GetTree()
 	if err != nil {
@@ -79,15 +102,32 @@ func (c *DeptController) GetAll() {
 	c.ServeJSON()
 }
 
-// Put 更新部门
-// @router /:id [put]
+// Put Update department
+// @Summary Update department
+// @Tags DeptController
+// @Accept json
+// @Produce json
+// @Param id path int true "Department ID"
+// @Param body body object true "Update fields"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success"
+// @Failure 400 {object} map[string]interface{} "Invalid request"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/depts/{id} [put]
 func (c *DeptController) Put() {
 	c.Data["json"] = map[string]interface{}{"code": 400, "msg": "not implemented"}
 	c.ServeJSON()
 }
 
-// Delete 删除部门
-// @router /:id [delete]
+// Delete Delete department
+// @Summary Delete department
+// @Tags DeptController
+// @Accept json
+// @Produce json
+// @Param id path int true "Department ID"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success"
+// @Failure 400 {object} map[string]interface{} "Invalid request"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/depts/{id} [delete]
 func (c *DeptController) Delete() {
 	c.Data["json"] = map[string]interface{}{"code": 400, "msg": "not implemented"}
 	c.ServeJSON()

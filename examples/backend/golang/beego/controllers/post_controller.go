@@ -25,22 +25,45 @@ func (c *PostController) URLMapping() {
 	c.Mapping("Delete", c.Delete)
 }
 
-// Post 创建岗位
-// @router / [post]
+// Post Create post
+// @Summary Create post
+// @Tags PostController
+// @Accept json
+// @Produce json
+// @Param body body object true "Post info"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success"
+// @Failure 400 {object} map[string]interface{} "Invalid request"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/posts [post]
 func (c *PostController) Post() {
 	c.Data["json"] = map[string]interface{}{"code": 400, "msg": "not implemented"}
 	c.ServeJSON()
 }
 
-// GetOne 根据ID获取岗位
-// @router /:id [get]
+// GetOne Get post by ID
+// @Summary Get post by ID
+// @Tags PostController
+// @Accept json
+// @Produce json
+// @Param id path int true "Post ID"
+// @Success 200 {object} models.SysPost "Success"
+// @Failure 400 {object} map[string]interface{} "Invalid id"
+// @Failure 404 {object} map[string]interface{} "Not found"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/posts/{id} [get]
 func (c *PostController) GetOne() {
 	c.Data["json"] = map[string]interface{}{"code": 400, "msg": "not implemented"}
 	c.ServeJSON()
 }
 
-// GetAll 获取岗位列表
-// @router / [get]
+// GetAll Get post list
+// @Summary Get post list
+// @Tags PostController
+// @Accept json
+// @Produce json
+// @Success 200 {object} []models.SysPost "Success"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/posts [get]
 func (c *PostController) GetAll() {
 	posts, err := c.service.GetPage()
 	if err != nil {
@@ -52,15 +75,32 @@ func (c *PostController) GetAll() {
 	c.ServeJSON()
 }
 
-// Put 更新岗位
-// @router /:id [put]
+// Put Update post
+// @Summary Update post
+// @Tags PostController
+// @Accept json
+// @Produce json
+// @Param id path int true "Post ID"
+// @Param body body object true "Update fields"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success"
+// @Failure 400 {object} map[string]interface{} "Invalid request"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/posts/{id} [put]
 func (c *PostController) Put() {
 	c.Data["json"] = map[string]interface{}{"code": 400, "msg": "not implemented"}
 	c.ServeJSON()
 }
 
-// Delete 删除岗位
-// @router /:id [delete]
+// Delete Delete post
+// @Summary Delete post
+// @Tags PostController
+// @Accept json
+// @Produce json
+// @Param id path int true "Post ID"
+// @Success 200 {object} map[string]interface{} "code:200, msg:success"
+// @Failure 400 {object} map[string]interface{} "Invalid request"
+// @Failure 500 {object} map[string]interface{} "Internal server error"
+// @Router /api/v1/posts/{id} [delete]
 func (c *PostController) Delete() {
 	c.Data["json"] = map[string]interface{}{"code": 400, "msg": "not implemented"}
 	c.ServeJSON()
